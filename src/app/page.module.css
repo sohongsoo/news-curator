@@ -1,0 +1,185 @@
+.main {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.title    { font-size: 20px; font-weight: 500; color: #111; letter-spacing: -0.3px; }
+.subtitle { font-size: 13px; color: #888; margin-top: 4px; }
+
+.refreshBtn {
+  padding: 8px 16px;
+  font-size: 13px;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+.refreshBtn:hover    { opacity: 0.82; }
+.refreshBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.warn {
+  padding: 9px 14px;
+  background: #FAEEDA;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #854F0B;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.loadingBar {
+  height: 2px;
+  background: #f0f0f0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.loadingFill {
+  height: 100%;
+  background: #111;
+  border-radius: 2px;
+  animation: loadSlide 1.8s ease-in-out infinite;
+}
+@keyframes loadSlide {
+  0%   { width: 0%; margin-left: 0%; }
+  50%  { width: 60%; margin-left: 20%; }
+  100% { width: 0%; margin-left: 100%; }
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.tab {
+  padding: 7px 14px;
+  font-size: 13px;
+  border-radius: 99px;
+  border: 0.5px solid rgba(0,0,0,0.18);
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tab:hover    { background: #f5f5f5; color: #111; }
+.tabActive    { background: #111 !important; color: #fff !important; border-color: #111 !important; }
+
+.dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot_risk  { background: #E24B4A; }
+.dot_eco   { background: #1D9E75; }
+.dot_tech  { background: #378ADD; }
+
+.chip {
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(0,0,0,0.07);
+  color: inherit;
+}
+.tabActive .chip { background: rgba(255,255,255,0.2); }
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.searchWrap { position: relative; flex: 1; min-width: 180px; }
+.searchIcon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 14px;
+  pointer-events: none;
+}
+.searchInput {
+  width: 100%;
+  padding: 8px 12px 8px 30px;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 0.5px solid rgba(0,0,0,0.18);
+  background: #fff;
+  color: #111;
+  font-family: inherit;
+  outline: none;
+}
+.searchInput:focus { border-color: #111; }
+.sortSelect {
+  padding: 8px 10px;
+  font-size: 13px;
+  border: 0.5px solid rgba(0,0,0,0.18);
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 4rem 0;
+  color: #888;
+  font-size: 14px;
+}
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #eee;
+  border-top-color: #111;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 12px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-color-scheme: dark) {
+  .main     { color: #e8e8e8; }
+  .title    { color: #f0f0f0; }
+  .subtitle { color: #666; }
+  .refreshBtn { background: #e8e8e8; color: #111; }
+  .tab      { border-color: rgba(255,255,255,0.15); color: #888; }
+  .tab:hover { background: #222; color: #e8e8e8; }
+  .tabActive { background: #e8e8e8 !important; color: #111 !important; border-color: #e8e8e8 !important; }
+  .chip     { background: rgba(255,255,255,0.1); }
+  .searchInput, .sortSelect { background: #1a1a1a; color: #e8e8e8; border-color: rgba(255,255,255,0.15); }
+  .searchInput:focus { border-color: #e8e8e8; }
+  .loadingBar { background: #222; }
+  .loadingFill { background: #e8e8e8; }
+  .spinner { border-color: #333; border-top-color: #e8e8e8; }
+}
